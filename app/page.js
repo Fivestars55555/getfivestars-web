@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { Star, ShieldCheck, MessageSquare, Sparkles, CheckCircle2, ArrowRight, Calculator } from 'lucide-react';
+import { Star, ShieldCheck, MessageSquare, Sparkles, CheckCircle2, ArrowRight, Calculator, Globe2 } from 'lucide-react';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -13,14 +13,14 @@ export default function LandingPage() {
   const [currentRating, setCurrentRating] = useState(4.2);
   const targetRating = 4.8;
 
-  const neededReviews = currentRating >= targetRating 
-    ? 0 
+  const neededReviews = currentRating >= targetRating
+    ? 0
     : Math.ceil((currentReviews * (targetRating - currentRating)) / (5 - targetRating));
 
   const [formData, setFormData] = useState({
     email: '',
     business_name: '',
-    sector: 'Clínica Estética / Dental',
+    sector: 'Clínica Dental / Médica',
     whatsapp: ''
   });
   const [status, setStatus] = useState('idle');
@@ -68,8 +68,8 @@ export default function LandingPage() {
             </div>
             <span className="font-bold text-xl tracking-tight">Get<span className="text-amber-400">FiveStars</span></span>
           </div>
-          <a 
-            href="#acceso-anticipado" 
+          <a
+            href="#acceso-anticipado"
             className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm px-4 py-2 rounded-full transition"
           >
             Solicitar Acceso Beta
@@ -80,31 +80,48 @@ export default function LandingPage() {
       <main className="flex-1">
         <section className="pt-20 pb-16 px-4 max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-medium mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Automatización por WhatsApp + IA para Negocios Locales</span>
+            <Globe2 className="w-3.5 h-3.5" />
+            <span>Gestión Multiplataforma · Google · Trustpilot · Doctoralia · TripAdvisor</span>
           </div>
-          
+
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-            Consigue <span className="text-amber-400">5 estrellas en Google</span> cada día y frena las malas reseñas en privado.
+            Multiplica tus <span className="text-amber-400">5 estrellas</span> en Google, Trustpilot y todas tus plataformas.
           </h1>
-          
+
           <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
-            El sistema "instalar y olvidar" para clínicas estéticas, centros de uñas y estudios boutique. Convierte a tus clientes satisfechos en reseñas públicas por WhatsApp mientras nuestra IA las responde por ti.
+            El sistema automático para negocios locales y empresas digitales. Reparte tus mejores reseñas entre Google, Trustpilot, Doctoralia o TripAdvisor por WhatsApp o enlace, y atiende cualquier queja en privado.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a 
-              href="#acceso-anticipado" 
+            <a
+              href="#acceso-anticipado"
               className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-lg flex items-center justify-center gap-2 transition shadow-lg shadow-amber-400/10"
             >
               Probar 14 días gratis <ArrowRight className="w-5 h-5" />
             </a>
-            <a 
-              href="#calculadora" 
+            <a
+              href="#calculadora"
               className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium px-8 py-4 rounded-xl text-lg transition"
             >
               Calcular mis reseñas
             </a>
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-slate-800/60">
+            <p className="text-xs uppercase tracking-widest text-slate-500 mb-4 font-semibold">
+              Compatible con las plataformas donde te buscan tus clientes
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-300 font-semibold text-sm md:text-base">
+              <span>Google Maps</span>
+              <span className="text-slate-700">•</span>
+              <span>Trustpilot</span>
+              <span className="text-slate-700">•</span>
+              <span>Doctoralia</span>
+              <span className="text-slate-700">•</span>
+              <span>TripAdvisor</span>
+              <span className="text-slate-700">•</span>
+              <span>Booking</span>
+            </div>
           </div>
         </section>
 
@@ -112,7 +129,7 @@ export default function LandingPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-3">Tu escudo de reputación en 3 pasos automáticos</h2>
-              <p className="text-slate-400">Sin perseguir clientes en recepción ni perder tiempo contestando comentarios.</p>
+              <p className="text-slate-400">Un solo enlace inteligente que distribuye reseñas donde más lo necesita tu negocio.</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -120,9 +137,9 @@ export default function LandingPage() {
                 <div className="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-4">
                   <MessageSquare className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">1. WhatsApp Automático</h3>
+                <h3 className="text-xl font-bold mb-2">1. Invitación Automática</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  Al terminar su cita o compra, tu cliente recibe un WhatsApp amable con 98% de tasa de apertura pidiendo valorar su experiencia en 1 clic.
+                  Al terminar la cita o compra, tu cliente recibe un WhatsApp o enlace amable con hasta un 98% de apertura para valorar su experiencia en 10 segundos.
                 </p>
               </div>
 
@@ -130,9 +147,9 @@ export default function LandingPage() {
                 <div className="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-xl flex items-center justify-center mb-4">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">2. Filtro Inteligente</h3>
+                <h3 className="text-xl font-bold mb-2">2. Enrutamiento Multiplataforma</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  Si marca 4 o 5 estrellas, va directo a publicar en tu ficha de Google Maps. Si marca 1 a 3 estrellas, se abre un buzón privado para que resuelvas la queja antes de que sea pública.
+                  Reparte automáticamente los clientes satisfechos entre Google, Trustpilot, Doctoralia o TripAdvisor según tus porcentajes. Si algo falla, recibes un aviso privado para solucionarlo al instante.
                 </p>
               </div>
 
@@ -142,7 +159,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-bold mb-2">3. Respuestas SEO con IA</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  Nuestra IA redacta respuestas personalizadas incluyendo palabras clave de tu barrio y servicios para posicionarte #1 en búsquedas locales.
+                  Nuestra IA redacta respuestas personalizadas incluyendo palabras clave de tu sector y ciudad para posicionarte por delante de tu competencia.
                 </p>
               </div>
             </div>
@@ -156,21 +173,21 @@ export default function LandingPage() {
               <span>DIAGNÓSTICO GRATUITO</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
-              ¿Cuántas reseñas te faltan para llegar al <span className="text-amber-400">4.8 ★</span> en Google?
+              ¿Cuántas reseñas te faltan para llegar al <span className="text-amber-400">4.8 ★</span> en tu plataforma principal?
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
                 <div>
                   <div className="flex justify-between text-sm mb-2">
-                    <span className="text-slate-300">Tus reseñas actuales en Google:</span>
+                    <span className="text-slate-300">Tus reseñas actuales:</span>
                     <span className="font-bold text-white">{currentReviews} reseñas</span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="5" 
-                    max="500" 
-                    value={currentReviews} 
+                  <input
+                    type="range"
+                    min="5"
+                    max="500"
+                    value={currentReviews}
                     onChange={(e) => setCurrentReviews(Number(e.target.value))}
                     className="w-full accent-amber-400 cursor-pointer"
                   />
@@ -181,12 +198,12 @@ export default function LandingPage() {
                     <span className="text-slate-300">Tu puntuación media actual:</span>
                     <span className="font-bold text-amber-400">{currentRating.toFixed(1)} ★</span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="3.0" 
-                    max="4.7" 
+                  <input
+                    type="range"
+                    min="3.0"
+                    max="4.7"
                     step="0.1"
-                    value={currentRating} 
+                    value={currentRating}
                     onChange={(e) => setCurrentRating(Number(e.target.value))}
                     className="w-full accent-amber-400 cursor-pointer"
                   />
@@ -200,7 +217,7 @@ export default function LandingPage() {
                 </div>
                 <p className="text-slate-200 font-medium mb-3">reseñas seguidas de 5 estrellas</p>
                 <p className="text-xs text-slate-400">
-                  Con GetFiveStars, un centro medio consigue entre <strong>25 y 45 reseñas al mes</strong> de forma automática.
+                  Con GetFiveStars, un negocio medio consigue entre <strong>25 y 45 reseñas al mes</strong> repartidas entre sus plataformas clave.
                 </p>
               </div>
             </div>
@@ -226,10 +243,10 @@ export default function LandingPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Nombre de tu negocio *</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     required
-                    placeholder="Ej. Clínica Estética Lumière"
+                    placeholder="Ej. Clínica Dental Barcelona / Auto Vidalet"
                     value={formData.business_name}
                     onChange={(e) => setFormData({...formData, business_name: e.target.value})}
                     className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
@@ -238,22 +255,23 @@ export default function LandingPage() {
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Sector *</label>
-                  <select 
+                  <select
                     value={formData.sector}
                     onChange={(e) => setFormData({...formData, sector: e.target.value})}
                     className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
                   >
-                    <option>Clínica Estética / Dental</option>
-                    <option>Centro de Uñas / Peluquería</option>
-                    <option>Gimnasio Boutique / Pilates / Fisio</option>
-                    <option>Taller / Despacho / Otro Local</option>
+                    <option>Clínica Dental / Médica</option>
+                    <option>Taller Mecánico / Automoción</option>
+                    <option>Clínica Estética / Centro de Uñas</option>
+                    <option>E-commerce / SaaS / Agencia Online</option>
+                    <option>Otro Negocio Local</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Correo electrónico profesional *</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     required
                     placeholder="tu@negocio.com"
                     value={formData.email}
@@ -264,8 +282,8 @@ export default function LandingPage() {
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">WhatsApp (opcional, para enviarte una demo en vivo)</label>
-                  <input 
-                    type="tel" 
+                  <input
+                    type="tel"
                     placeholder="+34 600 000 000"
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
@@ -277,8 +295,8 @@ export default function LandingPage() {
                   <p className="text-red-400 text-xs">{errorMsg}</p>
                 )}
 
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={status === 'loading'}
                   className="w-full bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-bold py-3.5 rounded-xl transition cursor-pointer"
                 >
